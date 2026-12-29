@@ -28,7 +28,7 @@ export default function InaugurationReveal({onClose}:{onClose:()=>void}){
   try{await media.play();setNeedsPlay(false)}catch{setNeedsPlay(true)}
  }
  return <section className="inauguration-reveal" role="dialog" aria-modal="true" aria-labelledby="inauguration-title">
-  <header><h1 id="inauguration-title">AP Brahmana Purohit Samakya</h1><button ref={skip} className="reveal-skip" onClick={onClose}>Skip / Continue to website</button></header>
+  <header><h1 id="inauguration-title">Vyidhika Brahmana Purohit Samakya</h1><button ref={skip} className="reveal-skip" onClick={onClose}>Skip / Continue to website</button></header>
   <video ref={video} className="inauguration-video" src="/videos/inauguration-logo-reveal.mp4" autoPlay muted={!sound} playsInline preload="auto" onPlaying={()=>setNeedsPlay(false)} onEnded={onClose} onError={onClose} aria-label="Inauguration logo reveal"/>
   <button className="reveal-sound" onClick={()=>void playWithSound()}>{needsPlay?'Play reveal with sound':sound?'Mute video':'Enable video sound'}</button>
  </section>

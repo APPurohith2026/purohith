@@ -23,7 +23,7 @@ export function dashboardSheets(dashboard:{stats:Record<string,number>;recentApp
 export async function downloadExcel(prefix:string,sheets:ExportSheet[]){
   const {default:ExcelJS}=await import('exceljs');
   const workbook=new ExcelJS.Workbook();
-  workbook.creator='AP Brahmana Purohit Samakya';workbook.created=new Date();
+  workbook.creator='Vyidhika Brahmana Purohit Samakya';workbook.created=new Date();
   for(const sheet of sheets){
     const worksheet=workbook.addWorksheet(sheet.name,{views:[{state:'frozen',ySplit:1}]});
     worksheet.columns=sheet.headers.map((header,index)=>({header,key:String(index),width:header==='#'?7:Math.min(32,Math.max(18,header.length+3))}));
